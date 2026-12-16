@@ -3,7 +3,17 @@
   "extends": [
     "config:best-practices"
   ],
+  "automerge": false,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "ignoreTests": false,
+  "internalChecksAsSuccess": false,
   "packageRules": [
+    {
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchFileNames": ["!.forgejo/workflows/**"],
+      "automerge": true
+    },
     {
       "matchCategories": ["ci"],
       "groupName": "ci",
